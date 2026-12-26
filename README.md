@@ -1,59 +1,116 @@
-# Prabhu Salon And Academy: Website + Owner Panel
+# Prabhu Salon System
 
-Customers book on the website. Everything is stored in a database (SQLite, one file: `data/salon.db`).
-The owner logs in to a panel to manage services, employees and bookings, and sees earnings.
+## About the Project
 
-## Run it
+Prabhu Salon System is a website developed for Prabhu Salon. The main purpose of this project is to make it easier for customers to explore salon services and book appointments online.
 
-1. Install Node.js (the LTS version, **v22.13 or newer**): https://nodejs.org  (check with `node -v`)
-2. In this folder:
-   ```
-   npm install
-   copy .env.example .env       
-   ```
-3. Open `.env` and set `ADMIN_PASSWORD` (this is your owner login).
-4. Start:
-   ```
-   npm start
-   ```
-5. Open
-   - Website:     http://localhost:3000
-   - Owner panel: http://localhost:3000/admin.html  (username `owner`, your password)
+It also includes an owner panel where the salon owner can view and manage customer bookings.
 
-Always open the website through that address (not by double-clicking index.html).
+## What does this website offer?
 
-## What the owner can do
+**For Customers**
+- View available salon services.
+- Check service details.
+- Book appointments online.
+- Submit their contact details while booking.
 
-| Tab | What it does |
-|---|---|
-| Dashboard | Total earnings, jobs done, average per job, pending requests, earnings per day, **each employee's jobs + earnings + commission due**, top services. Filter by Today / 7 days / month / all time / custom dates. |
-| Bookings | See every booking, Confirm / Complete / Cancel / Edit / Delete, search and filter, add walk-in or phone bookings. |
-| Services | Add, edit, delete, hide services and categories. The website cards and booking dropdown update instantly. |
-| Employees | Add employees, set commission %, mark active/inactive. |
+**For Salon Owner**
+- Login to the admin panel.
+- View customer bookings.
+- Manage appointment status.
+- Check completed bookings and earnings.
 
-**Notifications:** when a customer books, the owner panel shows a red bell badge, plays a sound,
-and can show a desktop pop-up (click the bell, then "Enable pop-up alerts"). Keep the panel open in a tab.
-For email alerts too, fill the optional SMTP lines in `.env`.
+## Technologies Used
 
-**How earnings are counted:** a booking counts as earnings when it is marked **Completed**.
-Choose the employee who did it and the amount charged (it defaults to the service price,
-change it for discounts). That is what feeds the employee report.
+- HTML
+- CSS
+- JavaScript
+- Bootstrap 5
+- Node.js
+- Express.js
+- SQLite
 
-## Files
+## Project Folder Structure
 
+```text
+prabhu-salon-system/
+│
+├── public/
+│   ├── index.html
+│   ├── admin.html
+│   ├── style.css
+│   ├── admin.css
+│   ├── script.js
+│   └── admin.js
+│
+├── data/
+├── db.js
+├── server.js
+├── package.json
+├── package-lock.json
+├── .env.example
+├── .gitignore
+└── README.md
 ```
-server.js      backend (API, login, notifications, reports)
-db.js          database tables + first-run services
-public/        website (index.html, style.css, script.js) and owner panel (admin.html, admin.css, admin.js)
-data/          salon.db is created here automatically
-.env           your secrets (never upload to GitHub)
+
+## How to Run the Project
+
+Follow these steps to run the website on your computer.
+
+**Step 1: Install Node.js**
+
+Download and install Node.js from [nodejs.org](https://nodejs.org/).
+
+**Step 2: Download the project**
+
+```bash
+git clone https://github.com/Nihalbarsagade/prabhu-salon-system.git
 ```
 
-## Good to know
+**Step 3: Open the project folder**
 
-- First run fills the services from your website. Prices are the ones on the site; durations are a guess (45 min), edit them in Services.
-- **Backup:** copy `data/salon.db` regularly.
-- Phone numbers are validated as Indian mobiles (10 digits, optional +91).
-- To change the password: edit `ADMIN_PASSWORD` in `.env` and restart (this logs everyone out).
-- Hosting online (Render, Railway...): set the `.env` values as environment variables, add `TRUST_PROXY=1`,
-  and use a **persistent disk** for the data folder (`DATA_DIR`), otherwise the database is erased on every redeploy.
+```bash
+cd prabhu-salon-system
+```
+
+**Step 4: Install the required packages**
+
+```bash
+npm install
+```
+
+**Step 5: Setup environment variables**
+
+Create a `.env` file using `.env.example` and enter the required configuration.
+
+**Step 6: Start the website**
+
+```bash
+npm run dev
+```
+
+## Website Pages
+
+After starting the server, open these links in your browser:
+
+- Customer Website: http://localhost:3000
+- Owner Panel: http://localhost:3000/admin.html
+
+## Future Plans
+
+Some things I plan to improve in this project:
+
+- Add more salon images and service photos.
+- Improve the website design.
+- Add more features to the owner dashboard.
+- Make the website available online with a custom domain.
+
+## Project Details
+
+**Project Name:** Prabhu Salon System
+
+**GitHub Repository:** [prabhu-salon-system](https://github.com/Nihalbarsagade/prabhu-salon-system)
+
+---
+
+Developed for Prabhu Salon.
