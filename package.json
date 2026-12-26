@@ -1,0 +1,20 @@
+{
+  "name": "prabhu-salon-system",
+  "version": "1.0.0",
+  "description": "Prabhu Salon website + booking database + owner panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "nodemailer": "^10.6.3"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
